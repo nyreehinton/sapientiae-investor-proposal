@@ -1,11 +1,126 @@
 /* ==========================================================================
-   SAP-AFM-2026-01 — Interactive Flight Manual & PPTX Deck Exporter
+   SAP-AFM-2026-01 — Cinematic Flight Manual Controller & PPTX Exporter
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // 1. Tab Group Controller
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Scroll Progress Bar
+  const progressEl = document.getElementById('scroll-progress');
+  function updateProgress() {
+    if (!progressEl) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progressEl.style.width = `${pct.toFixed(2)}%`;
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. Ambient Avionics Hero Canvas (Fallback & Atmospheric Depth)
+  const canvas = document.getElementById('hero-canvas');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+
+    function resizeCanvas() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      const count = Math.min(48, Math.max(20, Math.floor(width / 32)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.24,
+        r: Math.random() * 1.6 + 0.8
+      }));
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(212, 175, 122, 0.45)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 140) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    requestAnimationFrame(drawFrame);
+  }
+
+  // 3. Scroll-Triggered Reveal & Viewport-Triggered Video Playback
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revealObs.observe(el));
+
+    const videoObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          const dataSrc = vid.getAttribute('data-src');
+          if (entry.isIntersecting && !prefersReducedMotion) {
+            if (dataSrc && !vid.getAttribute('src')) {
+              vid.setAttribute('src', dataSrc);
+              vid.addEventListener('error', () => {
+                vid.style.display = 'none';
+              }, { once: true });
+            }
+            const playPromise = vid.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          } else if (!vid.paused) {
+            vid.pause();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('video[data-src]').forEach((v) => videoObs.observe(v));
+  } else {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  }
+
+  // 4. Tab Group Controller
   document.querySelectorAll('[data-tab-group]').forEach((group) => {
     const buttons = group.querySelectorAll('.tab-btn');
     const panels = group.querySelectorAll('.tab-panel');
@@ -22,7 +137,7 @@
     });
   });
 
-  // 2. Obsidian Outline Scroll-Spy
+  // 5. Obsidian Outline Scroll-Spy
   const outlineLinks = Array.from(document.querySelectorAll('.outline-link'));
   const sections = outlineLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
@@ -45,13 +160,13 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 3. PDF Print Triggers
+  // 6. PDF Print Triggers
   ['btn-export-pdf', 'btn-export-pdf-footer'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => window.print());
   });
 
-  // 4. PowerPoint (.pptx) Export via PptxGenJS
+  // 7. PowerPoint (.pptx) Export via PptxGenJS
   function exportPptx(triggerBtn) {
     if (typeof window.PptxGenJS === 'undefined') {
       alert('PowerPoint generator library is still loading or unavailable offline. Use Export PDF instead.');
@@ -64,16 +179,16 @@
 
     try {
       const pptx = new window.PptxGenJS();
-      pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
+      pptx.layout = 'LAYOUT_WIDE';
       pptx.author = 'Nyree Hinton';
       pptx.company = 'Sapientiae Ecosystem';
       pptx.title = 'SAP-AFM-2026-01 — Sapientiae Ecosystem Seed Capital Flight Manual';
 
-      const BG = '0D1117';
-      const CARD = '161B22';
+      const BG = '05070B';
+      const CARD = '10151E';
       const BORDER = '30363D';
-      const TEXT = 'E6EDF3';
-      const MUTED = '8B949E';
+      const TEXT = 'EEF2F7';
+      const MUTED = '7F8CA0';
       const GOLD = 'D4AF7A';
       const CYAN = '38BDF8';
       const EMERALD = '10B981';
@@ -99,7 +214,6 @@
         });
       }
 
-      // Slide 1: Cover & Document Control
       const s1 = pptx.addSlide();
       s1.background = { color: BG };
       s1.addText('AIRCRAFT FLIGHT MANUAL STANDARD · ASD-STE100', {
@@ -126,7 +240,6 @@
         }
       );
 
-      // Slide 2: Section 1.0 Overview
       const s2 = pptx.addSlide();
       addHeader(s2, 'SECTION 1.0 · GENERAL & SYSTEM OVERVIEW', 'Operational Airframe & Readiness Telemetry');
       s2.addTable(
@@ -142,12 +255,7 @@
           fill: { color: CARD }, border: { pt: 1, color: BORDER }
         }
       );
-      s2.addText(
-        '1.1 PURPOSE: Deploy $2,000.00 to activate commercial licensing, entity filings, and live execution capacity. Zero capital is allocated to prototypes or overhead.',
-        { x: 0.6, y: 4.2, w: 12.1, h: 0.9, fontFace: 'Arial', fontSize: 13, color: MUTED }
-      );
 
-      // Slide 3: Section 2.0 Avionics & AI Spine
       const s3 = pptx.addSlide();
       addHeader(s3, 'SECTION 2.0 · AVIONICS & RESEARCH SUBSYSTEMS', 'Dual-Engine Intelligence Spine ($500.00 / Year)');
       s3.addTable(
@@ -164,7 +272,6 @@
         }
       );
 
-      // Slide 4: Section 3.0 Sapientiae.io
       const s4 = pptx.addSlide();
       addHeader(s4, 'SECTION 3.0 · VEHICLE INTELLIGENCE SYSTEM', 'Sapientiae.io — Automotive Safety AI & MBE Certification');
       s4.addTable(
@@ -182,7 +289,6 @@
         }
       );
 
-      // Slide 5: Section 4.0 Ree Productions
       const s5 = pptx.addSlide();
       addHeader(s5, 'SECTION 4.0 · PUBLISHING & RIGHTS ADMINISTRATION', 'Ree Productions — 200% Rights Retention Protocol');
       s5.addTable(
@@ -201,7 +307,6 @@
         }
       );
 
-      // Slide 6: Section 5.0 Markov Engine & Gates
       const s6 = pptx.addSlide();
       addHeader(s6, 'SECTION 5.0 · LIMITATIONS & QUANTITATIVE GATES', 'Markov 3×3 Matrix & 8 Hard Operational Limiters');
       s6.addTable(
@@ -223,7 +328,6 @@
         { x: 0.6, y: 4.3, w: 12.1, h: 0.8, fontFace: 'Consolas', fontSize: 11, color: ROSE }
       );
 
-      // Slide 7: Section 6.0 Flight Test & Performance Data
       const s7 = pptx.addSlide();
       addHeader(s7, 'SECTION 6.0 · FLIGHT TEST & PERFORMANCE DATA', 'Audited Backtests & Live Robinhood MCP Telemetry');
       s7.addTable(
@@ -241,7 +345,6 @@
         }
       );
 
-      // Slide 8: Section 7.0 Capital Allocation Ledger
       const s8 = pptx.addSlide();
       addHeader(s8, 'SECTION 7.0 · CAPITAL DEPLOYMENT LEDGER', 'Itemized $2,000.00 Allocation');
       s8.addTable(
@@ -262,7 +365,6 @@
         }
       );
 
-      // Slide 9: Section 7.2 90-Day Flight Plan
       const s9 = pptx.addSlide();
       addHeader(s9, 'SECTION 7.2 · 90-DAY FLIGHT PLAN', 'Procedural Execution Roadmap');
       s9.addTable(
@@ -281,7 +383,6 @@
         }
       );
 
-      // Slide 10: Warnings & Provenance
       const s10 = pptx.addSlide();
       addHeader(s10, 'DISCLOSURES · WARNINGS & PROVENANCE', 'Regulatory & Risk Boundaries');
       s10.addText(

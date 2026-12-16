@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAP-AFM-2026-01 · Sapientiae Ecosystem Seed Capital Flight Manual</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M8 22L16 8l8 14H8z' fill='none' stroke='%23d4af7a' stroke-width='2.5'/%3E%3C/svg%3E">
+  <meta name="description" content="SAP-AFM-2026-01: ASD-STE100 Technical Flight Manual for the $2,000.00 Seed Capital Deployment across Sapientiae.io, Ree Productions, and the Markov Smart-Money Options Engine.">
+  <meta property="og:title" content="SAP-AFM-2026-01 · Sapientiae Ecosystem Seed Capital Flight Manual">
+  <meta property="og:description" content="Three built AI, quantitative, and media systems. $2,000.00 itemized commercialization specification in ASD-STE100 Simplified Technical English.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070b'/%3E%3Cpath d='M8 22L16 8l8 14H8z' fill='none' stroke='%23d4af7a' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +17,8 @@
   <script src="/js/manual.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Top Document Control Bar -->
   <header class="doc-hud">
     <div class="doc-hud-inner">
@@ -27,6 +33,38 @@
       </div>
     </div>
   </header>
+
+  <!-- Full-Screen Cinematic Hero -->
+  <section class="cinematic-hero" id="hero">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <video class="hero-video" data-src="/assets/video/hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-card">
+        <p class="eyebrow">Aircraft Flight Manual Standard · ASD-STE100 Simplified Technical English</p>
+        <h1>Sapientiae Ecosystem Seed Capital Flight Manual</h1>
+        <p class="lead">
+          This manual specifies the <code>$2,000.00</code> capital deployment across three operational systems engineered by Nyree Hinton: <strong>Sapientiae.io</strong>, <strong>Ree Productions</strong>, and the <strong>Markov Smart-Money Options Engine</strong>. All primary software, data pipelines, and audio catalogs are built. Allocated capital activates commercial licensing, entity registration, and live execution capacity.
+        </p>
+
+        <div class="properties-grid" aria-label="Document Control Properties">
+          <div class="prop-item"><span class="prop-key">Document ID</span><span class="prop-val">SAP-AFM-2026-01</span></div>
+          <div class="prop-item"><span class="prop-key">Revision / Date</span><span class="prop-val">REV 2.0 · 2026-12-16</span></div>
+          <div class="prop-item"><span class="prop-key">Capital Envelope</span><span class="prop-val text-gold">$2,000.00 USD (100%)</span></div>
+          <div class="prop-item"><span class="prop-key">Language Standard</span><span class="prop-val">ASD-STE100 (STE)</span></div>
+          <div class="prop-item"><span class="prop-key">Principal Background</span><span class="prop-val">Bloomberg · Capital Group · Third Bridge · Tesla</span></div>
+          <div class="prop-item"><span class="prop-key">Operational Status</span><span class="prop-val text-emerald">3 Systems Built</span></div>
+        </div>
+
+        <div class="hero-cta-row no-print">
+          <a class="btn btn-primary" href="#section-1">Inspect Flight Manual ↓</a>
+          <a class="btn" href="#section-6">6.0 Audited Telemetry</a>
+          <a class="btn" href="#section-7">7.0 $2,000 Ledger</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Obsidian Workspace Shell -->
   <div class="workspace-shell">
@@ -51,26 +89,8 @@
 
     <!-- Main Flight Manual Document -->
     <main class="manual-doc">
-      <!-- Title & Obsidian Frontmatter Properties -->
-      <section class="title-block">
-        <p class="eyebrow">Aircraft Flight Manual Standard · ASD-STE100 Simplified Technical English</p>
-        <h1>Sapientiae Ecosystem Seed Capital Flight Manual</h1>
-        <p class="lead">
-          This manual specifies the <code>$2,000.00</code> capital deployment across three operational systems engineered by Nyree Hinton: <strong>Sapientiae.io</strong>, <strong>Ree Productions</strong>, and the <strong>Markov Smart-Money Options Engine</strong>. All primary software, data pipelines, and audio catalogs are built. Allocated capital activates commercial licensing, entity registration, and live execution capacity.
-        </p>
-
-        <div class="properties-grid" aria-label="Document Control Properties">
-          <div class="prop-item"><span class="prop-key">Document ID</span><span class="prop-val">SAP-AFM-2026-01</span></div>
-          <div class="prop-item"><span class="prop-key">Revision / Date</span><span class="prop-val">REV 2.0 · 2026-12-16</span></div>
-          <div class="prop-item"><span class="prop-key">Capital Envelope</span><span class="prop-val text-gold">$2,000.00 USD (100%)</span></div>
-          <div class="prop-item"><span class="prop-key">Language Standard</span><span class="prop-val">ASD-STE100 (STE)</span></div>
-          <div class="prop-item"><span class="prop-key">Principal Background</span><span class="prop-val">Bloomberg · Capital Group · Third Bridge · Tesla</span></div>
-          <div class="prop-item"><span class="prop-key">Operational Status</span><span class="prop-val text-emerald">3 Systems Built</span></div>
-        </div>
-      </section>
-
       <!-- SECTION 1.0 -->
-      <section class="afm-section" id="section-1">
+      <section class="afm-section" id="section-1" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 1.0 · General &amp; System Overview</p>
@@ -101,7 +121,52 @@
           </div>
         </div>
 
-        <h3>1.2 Subsystem Readiness Matrix</h3>
+        <h3>1.2 Subsystem Telemetry Stages</h3>
+        <div class="subsystem-grid">
+          <article class="subsystem-card">
+            <div class="video-stage">
+              <video data-src="/assets/video/sapientiae-loop.mp4" muted loop playsinline preload="none"></video>
+              <div class="video-hud-overlay">
+                <strong>SAPIENTIAE.IO · 92%</strong>
+                <span>7.5M+ NHTSA Records · 7B LoRA</span>
+              </div>
+            </div>
+            <div class="subsystem-body">
+              <span class="mono text-emerald">Cloudflare Workers + R2 + D1</span>
+              <span class="kpi-sub">Consumer SaaS ($4.99–$78) &amp; Gov DaaS ($10K/yr)</span>
+            </div>
+          </article>
+
+          <article class="subsystem-card">
+            <div class="video-stage">
+              <video data-src="/assets/video/markov-loop.mp4" muted loop playsinline preload="none"></video>
+              <div class="video-hud-overlay">
+                <strong>MARKOV ENGINE · 90%</strong>
+                <span>500-Stock Scanner · 3×3 Matrix</span>
+              </div>
+            </div>
+            <div class="subsystem-body">
+              <span class="mono text-emerald">Live MCP (••••9877 · $2,020.24)</span>
+              <span class="kpi-sub">+25.05% Live RoR · 8 Hard Option Gates</span>
+            </div>
+          </article>
+
+          <article class="subsystem-card">
+            <div class="video-stage">
+              <video data-src="/assets/video/ree-loop.mp4" muted loop playsinline preload="none"></video>
+              <div class="video-hud-overlay">
+                <strong>REE PRODUCTIONS · 85%</strong>
+                <span>200% Rights · 69 BMI / 171 MLC</span>
+              </div>
+            </div>
+            <div class="subsystem-body">
+              <span class="mono text-cyan">PA LLC + DistroKid Ready</span>
+              <span class="kpi-sub">4 Master Singles + 2 Cinematic Films</span>
+            </div>
+          </article>
+        </div>
+
+        <h3>1.3 Subsystem Readiness Matrix</h3>
         <div class="readiness-list">
           <div class="readiness-row">
             <div class="readiness-top">
@@ -128,7 +193,7 @@
       </section>
 
       <!-- SECTION 2.0 -->
-      <section class="afm-section" id="section-2">
+      <section class="afm-section" id="section-2" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 2.0 · Avionics &amp; Research Subsystems</p>
@@ -160,7 +225,7 @@
       </section>
 
       <!-- SECTION 3.0 -->
-      <section class="afm-section" id="section-3">
+      <section class="afm-section" id="section-3" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 3.0 · Vehicle Intelligence System</p>
@@ -225,7 +290,7 @@
       </section>
 
       <!-- SECTION 4.0 -->
-      <section class="afm-section" id="section-4">
+      <section class="afm-section" id="section-4" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 4.0 · Publishing &amp; Rights Administration</p>
@@ -303,7 +368,7 @@
       </section>
 
       <!-- SECTION 5.0 -->
-      <section class="afm-section" id="section-5">
+      <section class="afm-section" id="section-5" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 5.0 · Limitations &amp; Quantitative Gates</p>
@@ -388,7 +453,7 @@
       </section>
 
       <!-- SECTION 6.0 -->
-      <section class="afm-section" id="section-6">
+      <section class="afm-section" id="section-6" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 6.0 · Flight Test &amp; Performance Data</p>
@@ -447,9 +512,7 @@
                 <line x1="50" y1="180" x2="610" y2="180" stroke="#30363d" stroke-width="1"/>
                 <line x1="50" y1="120" x2="610" y2="120" stroke="#21262d" stroke-dasharray="4 4"/>
                 <line x1="50" y1="60" x2="610" y2="60" stroke="#21262d" stroke-dasharray="4 4"/>
-                <!-- IWM Benchmark (+11.45%) -->
                 <polyline fill="none" stroke="#8b949e" stroke-width="2" points="50,175 190,170 330,168 470,166 610,163"/>
-                <!-- Markov Portfolio (+405.66%) -->
                 <polygon fill="rgba(16,185,129,0.14)" points="50,175 190,145 330,115 470,74 610,28 610,180 50,180"/>
                 <polyline fill="none" stroke="#10b981" stroke-width="3" points="50,175 190,145 330,115 470,74 610,28"/>
                 <text x="56" y="24" fill="#10b981" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">Markov Portfolio: +405.66% (Sharpe 2.26 · Max DD −22.86%)</text>
@@ -479,7 +542,7 @@
       </section>
 
       <!-- SECTION 7.0 -->
-      <section class="afm-section" id="section-7">
+      <section class="afm-section" id="section-7" data-reveal>
         <div class="section-header">
           <div>
             <p class="section-code">Section 7.0 · Capital Allocation &amp; 90-Day Flight Plan</p>
