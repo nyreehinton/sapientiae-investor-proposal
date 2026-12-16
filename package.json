@@ -1,0 +1,13 @@
+{
+  "name": "sapientiae-investor-proposal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sapientiae Ecosystem $2,000 Seed Capital Specification — ASD-STE100 Technical Flight Manual",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
